@@ -11,7 +11,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
@@ -93,7 +92,7 @@ public abstract class WolfMixin extends TamableAnimal implements NeutralMob, IHu
 		FoodProperties foodproperties = itemstack.get(DataComponents.FOOD);
 		float f = foodproperties != null ? (float) foodproperties.nutrition() : 1.0F;
 		float f2 = foodproperties != null ? (float) foodproperties.saturation() : 0.1F;
-		this.saturation = Mth.clamp(this.saturation + f * f2 * healingFactor, 0, 20);
+		this.saturation = Math.clamp(this.saturation + f * f2 * healingFactor, 0, 20);
 
 		super.feed(player, hand, itemStack, healingFactor, defaultHeal);
 	}
@@ -122,7 +121,7 @@ public abstract class WolfMixin extends TamableAnimal implements NeutralMob, IHu
 		}
 		if (this.getHealth() < this.getMaxHealth()) {
 			if (saturation > 0) {
-				this.saturation = Mth.clamp(this.saturation - 0.5F, 0, 20);
+				this.saturation = Math.clamp(this.saturation - 0.5F, 0, 20);
 				if (saturation >= 0.5F) {
 					heal(1);
 				}
@@ -144,7 +143,7 @@ public abstract class WolfMixin extends TamableAnimal implements NeutralMob, IHu
 					float f2 = foodproperties != null ? (float) foodproperties.saturation() : 0.1F;
 
 					this.heal(f);
-					this.saturation = Mth.clamp(this.saturation + f * f2 * 2.0F, 0, 20);
+					this.saturation = Math.clamp(this.saturation + f * f2 * 2.0F, 0, 20);
 				}
 			}
 		}
